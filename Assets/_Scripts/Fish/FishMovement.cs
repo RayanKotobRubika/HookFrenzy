@@ -18,7 +18,7 @@ public class FishMovement : MonoBehaviour
             _navMeshAgent = GetComponent<NavMeshAgent>();
         }
 
-        _positions = FishMovementManager.Instance.MovePoints;
+        _positions = FishManager.Instance.MovePoints;
 
         MoveToRandomPoint();
     }
@@ -31,7 +31,7 @@ public class FishMovement : MonoBehaviour
         }
     }
 
-    public void MoveToRandomPoint()
+    private void MoveToRandomPoint()
     {
         if (_positions.Count == 0)
         {

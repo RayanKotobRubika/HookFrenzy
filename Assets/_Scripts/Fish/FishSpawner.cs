@@ -1,40 +1,58 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public class FishOdds
+{
+    public FishMovement Fish;
+    public int Odds;
+}
 
 public class FishSpawner : MonoBehaviour
-{
-    public GameObject FishPrefab; 
-    public float SpawnRadius = 10f; 
+{ 
+    public float SpawnRadius = 1f; 
     public int NumberOfFish = 10; 
+    
+    public List<FishOdds> FishesPrefabsOdds;
+    
+    private List<Transform> _spawnPoints;
 
-    void Start()
+    private void Start()
     {
+        _spawnPoints = FishManager.Instance.MovePoints;
+        
         SpawnFish();
     }
 
-    void SpawnFish()
+    private void SpawnFish()
     {
         for (int i = 0; i < NumberOfFish; i++)
         {
-            Vector3 randomPosition = GetRandomPointOnNavMesh();
-            if (randomPosition != Vector3.zero)
+            int totalOdds = FishesPrefabsOdds.Sum(fish => fish.Odds);
+
+            int randomValue = Random.Range(0, totalOdds);
+
+            foreach (FishOdds fish in FishesPrefabsOdds)
             {
-                Instantiate(FishPrefab, randomPosition, Quaternion.identity);
+                randomValue -= fish.Odds;
+
+                if (randomValue >= 0) continue;
+                
+                Vector3 randomPosition = _spawnPoints[Random.Range(0, _spawnPoints.Count)].position;
+            
+                Vector3 randomOffset = Random.insideUnitSphere * SpawnRadius;
+                Vector3 randomDestination = randomPosition + randomOffset;
+                    
+                if (randomDestination != Vector3.zero)
+                {
+                    Instantiate(fish.Fish, randomDestination, Quaternion.identity, transform);
+                }
+
+                break;
             }
         }
-    }
-
-    Vector3 GetRandomPointOnNavMesh()
-    {
-        Vector3 randomDirection = Random.insideUnitSphere * SpawnRadius;
-        randomDirection += transform.position;
-
-        if (NavMesh.SamplePosition(randomDirection, out NavMeshHit hit, SpawnRadius, NavMesh.AllAreas))
-        {
-            return hit.position;
-        }
-
-        return Vector3.zero; 
     }
 }

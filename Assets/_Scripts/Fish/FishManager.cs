@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FishMovementManager : MonoBehaviour
+public class FishManager : MonoBehaviour
 {
-    public static FishMovementManager Instance { get; private set; }
+    public static FishManager Instance { get; private set; }
 
     public List<Transform> MovePoints;
 
@@ -16,12 +16,5 @@ public class FishMovementManager : MonoBehaviour
             return;
         } 
         Instance = this;
-
-        PreInitialize();
     }
-
-    private void PreInitialize()
-    {
-    }
-    
 }
