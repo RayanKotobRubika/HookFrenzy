@@ -75,23 +75,40 @@ public class FishSpawner : MonoBehaviour
     private void TrySpawnFish()
     {
         float randomFloat = Random.Range(0f, 1f);
-        Debug.Log("Random Float : "+randomFloat);
 
         if (_currentFishNumber <= LowFishThreshold)
         {
-            Debug.Log(_currentFishNumber +" = Low");
             if (randomFloat <= _lowSpawnProbabilityPerSecond)
                 SpawnFish();
         }
         else if (_currentFishNumber <= HighFishThreshold)
         {
-            Debug.Log(_currentFishNumber +" = Mid");
             if (randomFloat <= _spawnProbabilityPerSecond)
                 SpawnFish();
         }
         else if (_currentFishNumber < MaxFishNumber)
         {
-            Debug.Log(_currentFishNumber +" = High");
+            if (randomFloat <= _highSpawnProbabilityPerSecond)
+                SpawnFish();
+        }
+    }
+    
+    private void TryDespawnFish()
+    {
+        float randomFloat = Random.Range(0f, 1f);
+
+        if (_currentFishNumber <= LowFishThreshold)
+        {
+            if (randomFloat <= _lowSpawnProbabilityPerSecond)
+                SpawnFish();
+        }
+        else if (_currentFishNumber <= HighFishThreshold)
+        {
+            if (randomFloat <= _spawnProbabilityPerSecond)
+                SpawnFish();
+        }
+        else if (_currentFishNumber < MaxFishNumber)
+        {
             if (randomFloat <= _highSpawnProbabilityPerSecond)
                 SpawnFish();
         }
@@ -126,6 +143,11 @@ public class FishSpawner : MonoBehaviour
 
             break;
         }
+    }
+
+    private void DespawnFish()
+    {
+        
     }
 
     public void RemoveFish()

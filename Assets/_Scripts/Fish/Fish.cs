@@ -7,9 +7,9 @@ using Random = UnityEngine.Random;
 
 public class Fish : MonoBehaviour
 {
-    public int ComboTime;
-    public int ComboLength;
-    public int SuccessScore;
+    [HideInInspector] public int ComboTime;
+    [HideInInspector] public int ComboLength;
+    [HideInInspector] public int SuccessScore;
     
     private NavMeshAgent _navMeshAgent;
     private List<Transform> _positions;
@@ -37,25 +37,14 @@ public class Fish : MonoBehaviour
 
     private void MoveToRandomPoint()
     {
-        if (_positions.Count == 0)
-        {
-            Debug.LogWarning("No positions assigned for fish movement.");
-            return;
-        }
-
         Vector3 randomBasePosition = _positions[Random.Range(0, _positions.Count)].position;
 
         Vector3 randomOffset = Random.insideUnitSphere * _sphereRadius;
         Vector3 randomDestination = randomBasePosition + randomOffset;
 
-        if (NavMesh.SamplePosition(randomDestination, out NavMeshHit hit, _sphereRadius, NavMesh.AllAreas))
-        {
-            _navMeshAgent.SetDestination(hit.position);
-        }
-        else
-        {
-            Debug.LogWarning("Failed to find a valid point on the NavMesh.");
-        }
+        if (!NavMesh.SamplePosition(randomDestination, out NavMeshHit hit, _sphereRadius, NavMesh.AllAreas)) return;
+        
+        _navMeshAgent.SetDestination(hit.position);
     }
 
     public void Destroy()

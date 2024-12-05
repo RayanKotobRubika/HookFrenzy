@@ -37,13 +37,11 @@ public class FishManager : MonoBehaviour
         Ray ray = MainCamera.ScreenPointToRay(Input.mousePosition);
 
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
-        
-        Fish fish = hit.collider.GetComponent<Fish>();
 
-        if (fish != null)
-        {
-            _selectedFish = fish;
-            ComboManager.Instance.StartCombo(_selectedFish);
-        }
+        if (!hit.collider.TryGetComponent(out Fish fish)) return;
+        
+        _selectedFish = fish;
+        ComboManager.Instance.StartCombo(_selectedFish);
+
     }
 }
