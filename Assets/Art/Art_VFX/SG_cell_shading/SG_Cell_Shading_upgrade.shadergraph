@@ -1910,7 +1910,7 @@
     "m_ObjectId": "2fd919d01eaa4981ad176859a433d0db",
     "m_Title": "New Group",
     "m_Position": {
-        "x": -1011.0,
+        "x": -1010.9999389648438,
         "y": -830.0
     }
 }
@@ -2762,7 +2762,7 @@
     "m_ObjectId": "52869e35952b4d5abe8e218e96ba3dd2",
     "m_Title": "Soit laisser ça soit connecter le lerp",
     "m_Position": {
-        "x": 1352.0,
+        "x": 1351.9998779296875,
         "y": 156.0
     }
 }
@@ -4463,7 +4463,7 @@
     "m_ObjectId": "952453228c4a4b2f9c50ea5cd3b59373",
     "m_Title": "cutoff",
     "m_Position": {
-        "x": -75.0,
+        "x": -74.9998779296875,
         "y": -414.0
     }
 }
@@ -5881,7 +5881,7 @@
     "m_ObjectId": "e3e0f433d8f44017a6c1ff1d5a893ddc",
     "m_Title": "Rim",
     "m_Position": {
-        "x": 218.99998474121095,
+        "x": 219.0001220703125,
         "y": -1088.0
     }
 }
@@ -6106,7 +6106,7 @@
     "m_ObjectId": "f2d673d2aa33464e90b20d139ab35489",
     "m_Title": "Texture & Brightness, Color & shadow color",
     "m_Position": {
-        "x": 1412.0,
+        "x": 1411.9998779296875,
         "y": -1083.0
     }
 }
