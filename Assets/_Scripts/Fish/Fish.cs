@@ -5,8 +5,12 @@ using UnityEngine.AI;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-public class FishMovement : MonoBehaviour
+public class Fish : MonoBehaviour
 {
+    public int ComboTime;
+    public int ComboLength;
+    public int SuccessScore;
+    
     private NavMeshAgent _navMeshAgent;
     private List<Transform> _positions;
     [SerializeField] private float _sphereRadius = 5f;
@@ -52,5 +56,11 @@ public class FishMovement : MonoBehaviour
         {
             Debug.LogWarning("Failed to find a valid point on the NavMesh.");
         }
+    }
+
+    public void Destroy()
+    {
+        Destroy(gameObject);
+        FishManager.Instance.Spawner.RemoveFish();
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public GameManager Instance { get; private set; }
+    public static GameManager Instance { get; private set; }
 
     private void Awake()
     {
@@ -14,14 +14,9 @@ public class GameManager : MonoBehaviour
         } 
         Instance = this;
     }
-
-    void Start()
+    
+    public void EndGame()
     {
-        
-    }
-
-    void Update()
-    {
-        
+        Debug.Log("GAME OVER");
     }
 }

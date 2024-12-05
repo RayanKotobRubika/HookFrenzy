@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -8,34 +9,17 @@ public class ComboManager : MonoBehaviour
 {
    public static ComboManager Instance { get; private set; }
 
+   [SerializeField] private ScoreManager _scoreManager;
+   [SerializeField] private ComboDisplayManager _comboDisplayManager;
+
    [SerializeField] private List<KeyCode> _possibleKeys;
    
    private List<KeyCode> _activeCombo = new List<KeyCode>();
 
    private int _currentInputIndex = 0;
+   private Fish _fish;
    private bool _isComboActive = false;
    private float _timer;
-   
-   public TextMeshProUGUI qteDisplay;
-   
-   
-
-   private void UpdateComboDisplay()
-   {
-      string display = "";
-      for (int i = 0; i < _activeCombo.Count; i++)
-      {
-         if (i < _currentInputIndex)
-         {
-            display += "<color=green>" + _activeCombo[i] + "</color> ";
-         }
-         else
-         {
-            display += _activeCombo[i] + " ";
-         }
-      }
-      qteDisplay.text = display;
-   }
 
    private void Awake()
    {
@@ -43,15 +27,19 @@ public class ComboManager : MonoBehaviour
       { 
          Destroy(this);
          return;
-      } 
+      }
+      
       Instance = this;
+
+      _activeCombo = new List<KeyCode>();
+      _fish = null;
    }
 
    private void Update()
    {
       if (!_isComboActive) return;
 
-      UpdateComboDisplay();
+      _comboDisplayManager.UpdateComboDisplay(_activeCombo, _currentInputIndex);
       _timer -= Time.deltaTime;
 
       if (_timer <= 0)
@@ -60,18 +48,19 @@ public class ComboManager : MonoBehaviour
          return;
       }
 
-      if (Input.anyKeyDown)
+      if (Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Mouse0))
       {
          CheckInput();
       }
    }
 
-   public void StartCombo(float timeToComplete, FishMovement fish)
+   public void StartCombo(Fish fish)
    {
-      _activeCombo = GenerateRandomCombo(10);
+      _activeCombo = GenerateRandomCombo(fish.ComboLength);
       _currentInputIndex = 0;
       _isComboActive = true;
-      _timer = timeToComplete;
+      _fish = fish;
+      _timer = fish.ComboTime;
    }
    
    private void CheckInput()
@@ -95,15 +84,19 @@ public class ComboManager : MonoBehaviour
       Debug.Log("Combo Completed");
       _isComboActive = false;
       
-      // TODO
+      _scoreManager.IncrementScore(_fish.SuccessScore);
+      
+      _fish.Destroy();
+      _fish = null;
    }
-
+    
    private void FailCombo()
    {
       Debug.Log("Combo Failed");
       _isComboActive = false;
       
-      // TODO
+      _fish.Destroy();
+      _fish = null;
    }
    
    private List<KeyCode> GenerateRandomCombo(int length)

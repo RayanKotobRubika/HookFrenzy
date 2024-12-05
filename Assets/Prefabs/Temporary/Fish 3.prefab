@@ -566,7 +566,7 @@ GameObject:
   - component: {fileID: 7302613038692967831}
   - component: {fileID: 3560940588113537287}
   m_Layer: 6
-  m_Name: Fish
+  m_Name: Fish 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -645,4 +645,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 763ad4dc74994244fb13f6b97c708898, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ComboTime: 0
+  ComboLength: 0
   _sphereRadius: 5

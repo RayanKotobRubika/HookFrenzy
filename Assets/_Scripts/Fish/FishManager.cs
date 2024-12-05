@@ -7,10 +7,11 @@ public class FishManager : MonoBehaviour
 {
     public static FishManager Instance { get; private set; }
 
+    public FishSpawner Spawner;
     public List<Transform> MovePoints;
     public Camera MainCamera;
 
-    private FishMovement _selectedFish;
+    private Fish _selectedFish;
 
     private void Awake()
     {
@@ -27,10 +28,6 @@ public class FishManager : MonoBehaviour
     private void Update()
     {
         TrySelectFish();
-        
-        if (_selectedFish != null)
-        {
-        }
     }
 
     private void TrySelectFish()
@@ -41,12 +38,12 @@ public class FishManager : MonoBehaviour
 
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
         
-        FishMovement fish = hit.collider.GetComponent<FishMovement>();
+        Fish fish = hit.collider.GetComponent<Fish>();
 
         if (fish != null)
         {
             _selectedFish = fish;
-            ComboManager.Instance.StartCombo(5, _selectedFish);
+            ComboManager.Instance.StartCombo(_selectedFish);
         }
     }
 }
