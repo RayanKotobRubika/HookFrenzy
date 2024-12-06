@@ -2341,12 +2341,12 @@ MonoBehaviour:
   HighSpawnChancePercentagePerSecond: 10
   FishesPrefabsOdds:
   - Fish: {fileID: 3560940588113537287, guid: 0fde0c2d3db8f0f439955b2f87ad2319, type: 3}
-    Odds: 0
+    Odds: 60
     ComboSize: 3
     ComboTime: 3
     SuccessScore: 5
   - Fish: {fileID: 3560940588113537287, guid: 00c2f301d66de8c4b86a3bef9cc251d8, type: 3}
-    Odds: 0
+    Odds: 30
     ComboSize: 7
     ComboTime: 4
     SuccessScore: 10
@@ -3438,7 +3438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _scoreManager: {fileID: 1662188211}
   _comboDisplayManager: {fileID: 1724279078}
-  _possibleKeys: 660000006500000073000000640000007200000020000000
+  _possibleKeys: 77000000
 --- !u!1 &1637319996
 GameObject:
   m_ObjectHideFlags: 0
