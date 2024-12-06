@@ -183,6 +183,8 @@ MonoBehaviour:
   ComboTime: 0
   ComboLength: 0
   SuccessScore: 0
+  <CatchVFX>k__BackingField: {fileID: 5735688324252158159, guid: 1c4940617d399b149bdfd732cbfd48ad, type: 3}
+  <Offset>k__BackingField: {x: 0, y: 6, z: 0}
   _sphereRadius: 4
 --- !u!1001 &9201250884822573134
 PrefabInstance:

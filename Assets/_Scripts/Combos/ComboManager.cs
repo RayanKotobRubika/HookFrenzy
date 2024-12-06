@@ -39,14 +39,16 @@ public class ComboManager : MonoBehaviour
       if (!_isComboActive) return;
       
       _timer -= Time.deltaTime;
+      _comboDisplayManager.UpdateCatchTimer(_timer);
 
       if (_timer <= 0)
       {
+         _timer = 0;
          FailCombo();
          return;
       }
 
-      if (Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Mouse0) && !Input.GetKeyDown(KeyCode.Mouse2))
+      if (Input.anyKeyDown && !Input.GetMouseButton(0) && !Input.GetMouseButton(1) && !Input.GetMouseButton(2))
       {
          CheckInput();
       }
@@ -86,7 +88,10 @@ public class ComboManager : MonoBehaviour
       _isComboActive = false;
       
       _scoreManager.IncrementScore(_fish.SuccessScore);
-      // PlayVFX
+
+      Vector3 fishPos = _fish.transform.position;
+      Vector3 VFXPos = new Vector3(fishPos.x + _fish.Offset.x, fishPos.y + _fish.Offset.y, fishPos.z + _fish.Offset.z);
+      Instantiate(_fish.CatchVFX, VFXPos, Quaternion.identity, _fish.VFXParent);
       
       _fish.Destroy();
       _fish = null;

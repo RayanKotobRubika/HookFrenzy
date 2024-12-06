@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class GameManager : MonoBehaviour
     public bool InputLocked { get; private set; }
     public bool InGame { get; private set; }
     public bool InMainMenu { get; private set; }
+    private bool _isPaused = false;
     public float TimesUpMenuTime = 5f;
     private float _timesUpMenuTimer;
 
@@ -37,6 +39,18 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape) && InGame)
+        {
+            if (_isPaused)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
+        }
+        
         if (InMainMenu && Input.GetKeyDown(KeyCode.Space))
             StartGame();
 
@@ -46,6 +60,9 @@ public class GameManager : MonoBehaviour
             if (_timesUpMenuTimer <= 0)
             {
                 UI.HideAllMenus();
+                InputLocked = true;
+                InGame = false;
+                ScoreHandler.UpdateHighScore();
                 Camera.StartTransition(false);
             }
         }
@@ -102,6 +119,33 @@ public class GameManager : MonoBehaviour
         UI.HideAllMenus();
         UI.MainMenuUI.SetActive(true);
         InMainMenu = true;
+    }
+
+    public void MainMenuFromPause()
+    {
+        ResumeGame();
+        SceneManager.LoadScene("MainScene");
+    }
+    
+    public void ResumeGame()
+    {
+        AudioManager.Instance.MusicSource.UnPause();
+        UI.HideAllMenus();
+        UI.PauseMenuUI.SetActive(false);
+        UI.InGameUI.SetActive(true);
+        Time.timeScale = 1f;
+        _isPaused = false;
+        InputLocked = false;
+    }
+
+    private void PauseGame()
+    {
+        AudioManager.Instance.MusicSource.Pause();
+        UI.HideAllMenus();
+        UI.PauseMenuUI.SetActive(true);
+        Time.timeScale = 0f;
+        _isPaused = true;
+        InputLocked = true;
     }
 
     public void QuitApplication()

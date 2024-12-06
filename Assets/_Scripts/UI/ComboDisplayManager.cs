@@ -6,6 +6,7 @@ using TMPro;
 
 public class ComboDisplayManager : MonoBehaviour
 {
+    [SerializeField] private TextMeshProUGUI _catchTimerText;
     [SerializeField] private Transform _comboDisplayContainer;
     [SerializeField] private float _keySpacing = 120f;
     [SerializeField] private Color _neutralColor;
@@ -13,7 +14,7 @@ public class ComboDisplayManager : MonoBehaviour
     [SerializeField] private Color _failColor;
 
     private float _autoDestroyTimer = -1f; 
-    private List<Key> _keyInstances = new List<Key>();
+    private readonly List<Key> _keyInstances = new List<Key>();
 
     private void Update()
     {
@@ -70,6 +71,20 @@ public class ComboDisplayManager : MonoBehaviour
         }
     }
 
+    public void UpdateCatchTimer(float timer)
+    {
+        if (timer == 0)
+        {
+            _catchTimerText.text = "00:00";
+            return;
+        }
+        
+        int seconds = Mathf.FloorToInt(timer) % 60;
+        int milliseconds = Mathf.FloorToInt((timer % 1) * 100);
+
+        _catchTimerText.text = $"{seconds:D2}:{milliseconds:D2}";
+    }
+
     private void DestroyCurrentDisplay()
     {
         foreach (Key key in _keyInstances)
@@ -77,5 +92,6 @@ public class ComboDisplayManager : MonoBehaviour
             Destroy(key.gameObject);
         }
         _keyInstances.Clear();
+        _catchTimerText.text = "CATCH";
     }
 }

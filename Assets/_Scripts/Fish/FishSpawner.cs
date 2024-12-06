@@ -9,6 +9,7 @@ public class FishSpawner : MonoBehaviour
     [Header("General")]
     public float SpawnRadius = 1f;
     public int InitialFishNumber = 10;
+    public Transform VFXParent;
     
     [Header("Thresholds")]
     public int MinFishNumber = 5;
@@ -147,6 +148,7 @@ public class FishSpawner : MonoBehaviour
                 instantiatedFish.ComboLength = fish.ComboSize;
                 instantiatedFish.ComboTime = fish.ComboTime;
                 instantiatedFish.SuccessScore = fish.SuccessScore;
+                instantiatedFish.VFXParent = VFXParent;
 
                 _currentFishNumber++;
             }

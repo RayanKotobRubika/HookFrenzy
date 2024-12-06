@@ -5,7 +5,7 @@ public class UIManager : MonoBehaviour
 {
     public GameObject InGameUI;
     public GameObject MainMenuUI;
-    //public GameObject PauseMenuUI;
+    public GameObject PauseMenuUI;
     public GameObject EndScreen;
     public GameObject ScoreScreen;
 
@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     {
         InGameUI.SetActive(false);
         MainMenuUI.SetActive(false);
-        //PauseMenuUI.SetActive(false);
+        PauseMenuUI.SetActive(false);
         EndScreen.SetActive(false);
         ScoreScreen.SetActive(false);
     }
