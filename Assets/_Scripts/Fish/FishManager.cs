@@ -34,6 +34,8 @@ public class FishManager : MonoBehaviour
     {
         if (!Input.GetMouseButtonDown(0)) return;
         
+        AudioManager.Instance.PlaySFX("Click");
+        
         Ray ray = MainCamera.ScreenPointToRay(Input.mousePosition);
 
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
