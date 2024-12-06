@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -12,9 +11,9 @@ public class ComboManager : MonoBehaviour
    [SerializeField] private ScoreManager _scoreManager;
    [SerializeField] private ComboDisplayManager _comboDisplayManager;
 
-   [SerializeField] private List<KeyCode> _possibleKeys;
+   [SerializeField] private List<KeyCodeKeyPair> _possibleKeys;
    
-   private List<KeyCode> _activeCombo = new List<KeyCode>();
+   private List<KeyCodeKeyPair> _activeCombo = new List<KeyCodeKeyPair>();
 
    private int _currentInputIndex = 0;
    private Fish _fish;
@@ -31,15 +30,14 @@ public class ComboManager : MonoBehaviour
       
       Instance = this;
 
-      _activeCombo = new List<KeyCode>();
+      _activeCombo = new List<KeyCodeKeyPair>();
       _fish = null;
    }
 
    private void Update()
    {
       if (!_isComboActive) return;
-
-      _comboDisplayManager.UpdateComboDisplay(_activeCombo, _currentInputIndex);
+      
       _timer -= Time.deltaTime;
 
       if (_timer <= 0)
@@ -48,7 +46,7 @@ public class ComboManager : MonoBehaviour
          return;
       }
 
-      if (Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Mouse0))
+      if (Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Mouse0) && !Input.GetKeyDown(KeyCode.Mouse2))
       {
          CheckInput();
       }
@@ -61,17 +59,20 @@ public class ComboManager : MonoBehaviour
       _isComboActive = true;
       _fish = fish;
       _timer = fish.ComboTime;
+      _comboDisplayManager.InitSequence(_activeCombo);
    }
    
    private void CheckInput()
    {
-      if (Input.GetKeyDown(_activeCombo[_currentInputIndex]))
+      if (Input.GetKeyDown(_activeCombo[_currentInputIndex].KCode))
       {
          _currentInputIndex++;
-         if (_currentInputIndex >= _activeCombo.Count)
-         {
-            CompleteCombo();
-         }
+         PlayRightSFX();
+         _comboDisplayManager.UpdateComboDisplay(_activeCombo, _currentInputIndex, false);
+         
+         if (_currentInputIndex < _activeCombo.Count) return;
+         
+         CompleteCombo();
       }
       else
       {
@@ -85,6 +86,7 @@ public class ComboManager : MonoBehaviour
       _isComboActive = false;
       
       _scoreManager.IncrementScore(_fish.SuccessScore);
+      // PlayVFX
       
       _fish.Destroy();
       _fish = null;
@@ -92,6 +94,8 @@ public class ComboManager : MonoBehaviour
     
    private void FailCombo()
    {
+      AudioManager.Instance.PlaySFX("Fail");
+      _comboDisplayManager.UpdateComboDisplay(_activeCombo, _currentInputIndex, true);
       Debug.Log("Combo Failed");
       _isComboActive = false;
       
@@ -99,9 +103,9 @@ public class ComboManager : MonoBehaviour
       _fish = null;
    }
    
-   private List<KeyCode> GenerateRandomCombo(int length)
+   private List<KeyCodeKeyPair> GenerateRandomCombo(int length)
    {
-      List<KeyCode> sequence = new List<KeyCode>();
+      List<KeyCodeKeyPair> sequence = new List<KeyCodeKeyPair>();
 
       for (int i = 0; i < length; i++)
       {
@@ -109,5 +113,27 @@ public class ComboManager : MonoBehaviour
       }
 
       return sequence;
+   }
+
+   private void PlayRightSFX()
+   {
+      switch (_currentInputIndex)
+      {
+         case 0 or 1:
+            AudioManager.Instance.PlaySFX("1");
+            break;
+         case 2 or 3:
+            AudioManager.Instance.PlaySFX("2");
+            break;
+         case 4 or 5:
+            AudioManager.Instance.PlaySFX("3");
+            break;
+         case 6 or 7 or 8:
+            AudioManager.Instance.PlaySFX("4");
+            break;
+         default:
+            AudioManager.Instance.PlaySFX("5");
+            break;
+      }
    }
 }

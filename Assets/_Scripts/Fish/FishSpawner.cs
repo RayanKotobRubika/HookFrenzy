@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -40,12 +41,12 @@ public class FishSpawner : MonoBehaviour
         _lowSpawnProbabilityPerSecond = LowSpawnChancePercentagePerSecond * 0.01f;
         _spawnProbabilityPerSecond = SpawnChancePercentagePerSecond * 0.01f;
         _timer = 1f;
-        
-        InitialFishSpawn();
     }
 
     private void Update()
     {
+        if (!GameManager.Instance.InGame) return;
+        
         if (_currentFishNumber == MaxFishNumber)
         {
             return;
@@ -64,11 +65,20 @@ public class FishSpawner : MonoBehaviour
         _timer = 1;
     }
 
-    private void InitialFishSpawn()
+    public void InitialFishSpawn()
     {
         for (int i = 0; i < InitialFishNumber; i++)
         {
             SpawnFish();
+        }
+    }
+
+    public void DespawnAllFish()
+    {
+        Fish[] fishes = GetComponentsInChildren<Fish>();
+        foreach (Fish fish in fishes)
+        {
+            fish.Destroy();
         }
     }
 

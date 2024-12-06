@@ -11,11 +11,13 @@ public class TimeManager : MonoBehaviour
 
     private void Start()
     {
-        _timer = _totalGameTime;
+        ResetTimer();
     }
 
     private void Update()
     {
+        if (!GameManager.Instance.InGame) return;
+        
         if (_timer <= 0) return;
         
         _timer -= Time.deltaTime;
@@ -26,7 +28,14 @@ public class TimeManager : MonoBehaviour
         
         if (_timer <= 0)
         {
+            _timer = 0f;
+            _timeText.text = "00:00";
             GameManager.Instance.EndGame();
         }
+    }
+
+    public void ResetTimer()
+    {
+        _timer = _totalGameTime;
     }
 }
